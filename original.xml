@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="ProductRegistrationView">
+    <Title>Product Registration</Title>
+    <FormContainer id="formContainer">
+      <FormElement id="productNameElement">
+        <Label text="Product Name" id="productNameLabel"/>
+        <InputField id="productNameField" value="{/Product/Name}" required="true"/>
+      </FormElement>
+      <FormElement id="productCategoryElement">
+        <Label text="Category" id="productCategoryLabel"/>
+        <DropDownByKey id="productCategoryDropdown" key="{/Product/CategoryKey}" text="{/Product/CategoryName}" >
+          <!--  Populate with Category key-value pairs during runtime -->
+          <DropDownByIndex id="ddbi"/>
+        </DropDownByKey>
+      </FormElement>
+      <FormElement id="productPriceElement">
+        <Label text="Price" id="productPriceLabel"/>
+        <InputField id="productPriceField" value="{/Product/Price}" required="true"/>
+        <TextView text="USD" id="currencyTextView"/>  <!--Currency Symbol-->
+      </FormElement>
+      <FormElement id="productDescriptionElement">
+        <Label text="Description" id="productDescriptionLabel"/>
+        <InputField id="productDescriptionField" value="{/Product/Description}" multiline="true" maxLength="255"/>
+      </FormElement>
+      <FormElement id="productSpecificationElement">
+          <Label text="Specifications" id="productSpecificationLabel"/>
+          <Table id="specificationsTable"  rows="{/Product/Specifications}">
+              <Columns>
+                  <Column id="specNameColumn">
+                    <Header text="Name"/>
+                    <TextView text="{current/Name}"/>
+                  </Column>
+                  <Column id="specValueColumn">
+                    <Header text="Value"/>
+                    <TextView text="{current/Value}"/>
+                  </Column>
+              </Columns>
+          </Table>
+
+      </FormElement>
+      <FormElement id="productImageElement">
+        <Label text="Images" id="productImageLabel"/>
+        <!--  Implementation for image upload and preview would be complex and require custom controller logic.  This is a placeholder -->
+        <TextView text="Image Upload/Preview Area" id="imagePreviewTextView"/>
+      </FormElement>
+      <Button text="Register Product" id="registerProductButton" press="onRegisterProduct"/>
+      <MessageArea id="messageArea"/>
+    </FormContainer>
+  </View>
+  <Controller name="ProductRegistrationViewController">
+    <method name="onRegisterProduct">
+      <![CDATA[
+        //Implementation to save the product data.  This would typically involve a call to a backend service.
+        wdContext.nodeProduct.bind("Product").save();
+        wdComponentAPI.getMessageManager().reportSuccess("Product Registered Successfully!");
+      ]]>
+    </method>
+
+     <!--Example method for handling image upload -->
+     <method name="handleImageUpload">
+        <![CDATA[
+            //Implementation for image upload and preview handling. This would involve using WD API to handle file uploads and update the UI accordingly.
+        ]]>
+     </method>
+
+    <!-- Method to populate Category dropdown -->
+    <method name="onInit">
+      <![CDATA[
+        //Fetch categories from backend and populate the dropdown
+        //wdContext.nodeProduct.bind("Product").setCategoryKey("..."); //Example
+      ]]>
+    </method>
+  </Controller>
+</WebDynpro>
